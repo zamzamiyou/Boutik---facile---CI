@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boutik Facile CI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f5f8;
+ color:#222;
+}
+header{
+ background:#087b45;
+ color:white;
+ padding:22px 15px;
+ text-align:center;
+}
+header h1{margin:0;font-size:26px}
+header p{margin:8px 0 0}
+nav{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ padding:12px;
+ background:white;
+ flex-wrap:wrap;
+}
+button{
+ background:#087b45;
+ color:white;
+ border:0;
+ padding:12px 16px;
+ border-radius:7px;
+ cursor:pointer;
+}
+main{padding:15px;max-width:750px;margin:auto}
+.search{
+ width:100%;
+ padding:13px;
+ border:1px solid #ccc;
+ border-radius:8px;
+ margin:12px 0;
+}
+h2{color:#087b45}
+.products{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.product{
+ background:white;
+ padding:12px;
+ border-radius:10px;
+ box-shadow:0 2px 6px #ddd;
+}
+.product img{
+ width:100%;
+ height:120px;
+ object-fit:cover;
+ border-radius:7px;
+}
+.price{color:#087b45;font-weight:bold}
+.form{
+ background:white;
+ padding:15px;
+ border-radius:10px;
+ margin-top:20px;
+}
+input,select{
+ width:100%;
+ padding:12px;
+ margin:7px 0 13px;
+ border:1px solid #ccc;
+ border-radius:7px;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#666;
+}
+@media(max-width:400px){
+ .products{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🛍️ BOUTIK FACILE CI</h1>
+<p>Achetez et vendez facilement en Côte d'Ivoire</p>
+</header>
+
+<nav>
+<button onclick="show('accueil')">Accueil</button>
+<button onclick="show('vendeur')">Devenir vendeur</button>
+<button onclick="show('contact')">Contact</button>
+</nav>
+
+<main id="accueil">
+<h2>Bienvenue sur Boutik Facile CI</h2>
+<p>Découvrez les produits disponibles près de chez vous.</p>
+
+<input class="search" id="search"
+placeholder="Rechercher un produit..."
+oninput="filterProducts()">
+
+<div class="products" id="products">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" alt="Montre">
+<h3>Montre</h3>
+<p class="price">5 000 FCFA</p>
+<button onclick="buy('Montre')">Commander</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" alt="Chaussures">
+<h3>Chaussures</h3>
+<p class="price">12 000 FCFA</p>
+<button onclick="buy('Chaussures')">Commander</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400" alt="Appareil photo">
+<h3>Appareil photo</h3>
+<p class="price">25 000 FCFA</p>
+<button onclick="buy('Appareil photo')">Commander</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400" alt="Montre connectée">
+<h3>Montre connectée</h3>
+<p class="price">18 000 FCFA</p>
+<button onclick="buy('Montre connectée')">Commander</button>
+</div>
+
+</div>
+</main>
+
+<main id="vendeur" style="display:none">
+<h2>Devenir vendeur</h2>
+<p>Inscrivez votre boutique sur Boutik Facile CI.</p>
+<div class="form">
+<label>Nom du commerçant</label>
+<input id="name" placeholder="Votre nom">
+<label>Nom de la boutique</label>
+<input id="shop" placeholder="Nom de votre boutique">
+<label>Numéro WhatsApp</label>
+<input id="phone" placeholder="Ex : 0700000000">
+<label>Mot de passe</label>
+<input id="password" type="password" placeholder="Créer un mot de passe">
+<button onclick="register()">S'inscrire</button>
+</div>
+</main>
+
+<main id="contact" style="display:none">
+<h2>Contactez-nous</h2>
+<p>Une question ? Contactez notre équipe.</p>
+<a href="https://wa.me/2250000000000">
+<button>Contacter par WhatsApp</button>
+</a>
+</main>
+
+<footer>
+<p>© 2026 Boutik Facile CI</p>
+<p>Votre marché en ligne en Côte d'Ivoire 🇨🇮</p>
+</footer>
+
+<script>
+function show(page){
+ document.getElementById('accueil').style.display='none';
+ document.getElementById('vendeur').style.display='none';
+ document.getElementById('contact').style.display='none';
+ document.getElementById(page).style.display='block';
+}
+
+function filterProducts(){
+ let value=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.product').forEach(p=>{
+ p.style.display=p.innerText.toLowerCase().includes(value)?'block':'none';
+ });
+}
+
+function buy(product){
+ let message='Bonjour, je souhaite commander : '+product;
+ window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank');
+}
+
+function register(){
+ let name=document.getElementById('name').value;
+ let shop=document.getElementById('shop').value;
+ let phone=document.getElementById('phone').value;
+
+ if(!name||!shop||!phone){
+ alert('Veuillez remplir les informations.');
+ return;
+ }
+
+ let message='Bonjour, je souhaite inscrire ma boutique sur Boutik Facile CI.%0ANom : '+name+'%0ABoutique : '+shop+'%0AWhatsApp : '+phone;
+ window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank');
+}
+</script>
+
+</body>
+</html>
