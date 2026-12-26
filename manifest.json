@@ -1,0 +1,15 @@
+{
+  "name": "Boutik Facile CI",
+  "short_name": "Boutik CI",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0a7a42",
+  "icons": [
+    {
+      "src": "Screenshot_20261226-114409.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
